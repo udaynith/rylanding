@@ -1,14 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
+
 :root {
-  --bg-color: #FDFBF7;
-  --cream: #F5F5DC;
-  --yellow: #FFD700;
-  --orange: #FF8C00;
-  --beige: #F5F5DC;
-  --text-primary: #1A1A1A;
-  --text-secondary: #4A4A4A;
-  --accent: #FFC107;
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  /* Core Colors */
+  --bg-color: #FAF9F7;
+  --surface-color: #FFFFFF;
+  --primary-gold: #C6A75E; /* soft antique gold */
+  --secondary-gold: #E6D8A8; /* pastel highlight */
+  
+  /* Text Colors */
+  --text-primary: #1F1F1F;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9A9A9A;
+
+  /* Borders & Dividers */
+  --border-color: #E8E6E2;
+  --hover-outline: #D6CBA6;
+
+  /* Fonts */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+  
+  font-family: var(--font-body);
+  line-height: 1.6;
   font-weight: 400;
 }
 
@@ -39,18 +52,19 @@ a {
 
 /* Typography */
 h1 {
+  font-family: var(--font-heading);
   font-size: 3.5rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--text-primary);
   margin-bottom: 1.5rem;
 }
 
 p {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--text-secondary);
   margin-bottom: 2rem;
-  max-width: 600px;
+  max-width: 650px;
 }
 
 /* Header */
@@ -67,10 +81,6 @@ header {
   letter-spacing: -1px;
 }
 
-.logo span {
-  color: var(--orange);
-}
-
 /* Hero Section */
 .hero {
   padding: 8rem 0;
@@ -82,58 +92,63 @@ header {
 
 .badge {
   display: inline-block;
-  background-color: var(--yellow);
+  background-color: var(--secondary-gold);
   color: var(--text-primary);
-  padding: 0.5rem 1rem;
-  Border-radius: 99px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
 }
 
 .cta-button {
   display: inline-block;
-  background-color: var(--text-primary);
-  color: white;
+  background-color: var(--primary-gold);
+  color: var(--text-primary);
   padding: 1rem 2rem;
   border-radius: 8px;
-  font-weight: 600;
-  transition: transform 0.2s, background-color 0.2s;
+  font-weight: 700;
+  transition: background-color 0.2s;
+  /* Matte look: no shadows */
 }
 
 .cta-button:hover {
-  transform: translateY(-2px);
-  background-color: var(--orange);
+  background-color: #B89A4F; /* Darker gold hover as per rule */
 }
 
 .secondary-button {
   display: inline-flex;
   align-items: center;
   margin-left: 1.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: var(--primary-gold); /* Secondary button link version */
+  border: 1px solid var(--border-color);
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  transition: border-color 0.2s, background-color 0.2s;
+  background-color: transparent;
 }
 
 .secondary-button:hover {
-  color: var(--orange);
+  border-color: var(--hover-outline);
+  background-color: rgba(198, 167, 94, 0.05); /* Subtle hint of gold */
 }
 
 /* Footer */
 footer {
   padding: 4rem 0;
-  border-top: 1px solid rgba(0,0,0,0.05);
+  border-top: 1px solid var(--border-color);
   font-size: 0.875rem;
   color: var(--text-secondary);
   display: flex;
   justify-content: space-between;
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, var(--orange), var(--yellow));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Matte accent instead of gradient */
+.accent-text {
+  color: var(--primary-gold);
 }
 
 @media (max-width: 768px) {
